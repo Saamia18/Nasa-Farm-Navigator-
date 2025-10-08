@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NASA Virtual Farm Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #003366;
+    }
+
+    .game-box {
+      background: white;
+      border: 2px solid #0077b6;
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+      max-width: 400px;
+      width: 90%;
+      box-sizing: border-box;
+    }
+
+    select, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #007f5f;
+    }
+
+    ul {
+      text-align: left;
+      margin-top: 10px;
+      padding-left: 20px;
+      color: #444;
+    }
+
+    button.try-again {
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    button.try-again:hover {
+      background-color: #005f8a;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌾 NASA Virtual Farm Simulator</h1>
+  <div class="game-box">
+    <p><strong>Select Irrigation Level:</strong></p>
+    <select id="irrigation">
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+
+    <p><strong>Select Fertilizer Amount:</strong></p>
+    <select id="fertilizer">
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+
+    <p><strong>Select Climate Condition:</strong></p>
+    <select id="climate">
+      <option value="dry">Dry</option>
+      <option value="normal">Normal</option>
+      <option value="rainy">Rainy</option>
+    </select>
+
+    <br>
+    <button onclick="calculateYield()">🌱 Grow Crops</button>
+
+    <div class="result" id="result"></div>
+    <button class="try-again" onclick="resetForm()">🔄 Try Again</button>
+  </div>
+
+  <script>
+    function calculateYield() {
+      const irrigation = document.getElementById("irrigation").value;
+      const fertilizer = document.getElementById("fertilizer").value;
+      const climate = document.getElementById("climate").value;
+
+      let score = 100;
+      let reasons = [];
+
+      // Irrigation impact
+      if (irrigation === "low" && climate === "dry") {
+        score -= 30;
+        reasons.push("Low irrigation in a dry climate caused drought stress.");
+      }
+      if (irrigation === "high" && climate === "rainy") {
+        score -= 30;
+        reasons.push("Too much irrigation during rainy weather led to overwatering.");
+      }
+      if (irrigation === "medium") {
+        score += 10;
+        reasons.push("Medium irrigation helped maintain ideal soil moisture.");
+      }
+
+      // Fertilizer impact
+      if (fertilizer === "low") {
+        score -= 10;
+        reasons.push("Low fertilizer reduced crop growth due to lack of nutrients.");
+      }
+      if (fertilizer === "high") {
+        score -= 30;
+        reasons.push("Excess fertilizer burned the crops and polluted the soil.");
+      }
+      if (fertilizer === "medium") {
+        score += 10;
+        reasons.push("Balanced fertilizer supported healthy plant development.");
+      }
+
+      // Climate impact
+      if (climate === "normal") {
+        score += 5;
+        reasons.push("Normal climate provided stable growing conditions.");
+      }
+
+      // Clamp score between 0 and 100
+      score = Math.max(0, Math.min(score, 100));
+
+      // Final message
+      let message = "";
+      if (score >= 80) {
+        message = "🌟 Excellent Yield! Your choices led to a healthy crop.";
+      } else if (score >= 50) {
+        message = "🌾 Moderate Yield. Some improvement needed.";
+      } else {
+        message = "🌱 Poor Yield. Try adjusting water/fertilizer better.";
+      }
+
+      // Show result with reasons
+      document.getElementById("result").innerHTML = `
+        Yield Score: ${score}/100<br>${message}
+        <ul>${reasons.map(r => `<li>${r}</li>`).join('')}</ul>
+      `;
+    }
+
+    function resetForm() {
+      document.getElementById("irrigation").value = "low";
+      document.getElementById("fertilizer").value = "low";
+      document.getElementById("climate").value = "dry";
+      document.getElementById("result").innerHTML = "";
+    }
+  </script>
+
+</body>
+</html>
